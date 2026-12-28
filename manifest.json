@@ -1,0 +1,10 @@
+{
+  "id": "csvcanvas",
+  "name": "CsvCanvas",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Convert CSV files to Markdown tables (and JSON) right inside Obsidian.",
+  "author": "Tabulane",
+  "authorUrl": "https://github.com/tabulane",
+  "isDesktopOnly": false
+}
