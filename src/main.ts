@@ -13,6 +13,8 @@ const FREE_ROW_LIMIT = 200;
 const PURCHASE_URL = "https://tabulane.gumroad.com/l/csvcanvas-pro";
 // Gumroad product ID for CsvCanvas Pro (see LAUNCH_CHECKLIST.md).
 const DEFAULT_PRODUCT_ID = "e762eHJJNhHvFhmgW3uaFw==";
+// Tabulane All-Access subscription product ID (filled in when created).
+const ALL_ACCESS_PRODUCT_ID = "";
 
 interface CsvCanvasSettings {
   licenseKey: string;
@@ -124,9 +126,10 @@ export default class CsvCanvasPlugin extends Plugin {
   }
 
   isPro(): boolean {
+    const accepted = [DEFAULT_PRODUCT_ID, ALL_ACCESS_PRODUCT_ID].filter(Boolean);
     return (
-      !!this.settings.verifiedProductId &&
-      this.settings.verifiedProductId === DEFAULT_PRODUCT_ID &&
+      accepted.length > 0 &&
+      accepted.includes(this.settings.verifiedProductId) &&
       !!this.settings.licenseKey
     );
   }
@@ -234,12 +237,23 @@ class CsvCanvasSettingTab extends PluginSettingTab {
             new Notice("CsvCanvas: paste your license key first.");
             return;
           }
-          const outcome = await verifyLicense(
+          let outcome = await verifyLicense(
             DEFAULT_PRODUCT_ID,
             this.plugin.settings.licenseKey
           );
+          let usedProductId = DEFAULT_PRODUCT_ID;
+          if (!outcome.ok && ALL_ACCESS_PRODUCT_ID) {
+            const alt = await verifyLicense(
+              ALL_ACCESS_PRODUCT_ID,
+              this.plugin.settings.licenseKey
+            );
+            if (alt.ok) {
+              outcome = alt;
+              usedProductId = ALL_ACCESS_PRODUCT_ID;
+            }
+          }
           if (outcome.ok) {
-            this.plugin.settings.verifiedProductId = DEFAULT_PRODUCT_ID;
+            this.plugin.settings.verifiedProductId = usedProductId;
             await this.plugin.saveSettings();
             new Notice("CsvCanvas Pro is activated. Thank you!");
           } else {

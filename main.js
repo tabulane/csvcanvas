@@ -124,6 +124,7 @@ function csvToJson(table, maxRows) {
 var FREE_ROW_LIMIT = 200;
 var PURCHASE_URL = "https://tabulane.gumroad.com/l/csvcanvas-pro";
 var DEFAULT_PRODUCT_ID = "e762eHJJNhHvFhmgW3uaFw==";
+var ALL_ACCESS_PRODUCT_ID = "";
 var DEFAULT_SETTINGS = {
   licenseKey: "",
   verifiedProductId: ""
@@ -204,7 +205,8 @@ var CsvCanvasPlugin = class extends import_obsidian.Plugin {
     await this.saveData(this.settings);
   }
   isPro() {
-    return !!this.settings.verifiedProductId && this.settings.verifiedProductId === DEFAULT_PRODUCT_ID && !!this.settings.licenseKey;
+    const accepted = [DEFAULT_PRODUCT_ID, ALL_ACCESS_PRODUCT_ID].filter(Boolean);
+    return accepted.length > 0 && accepted.includes(this.settings.verifiedProductId) && !!this.settings.licenseKey;
   }
   async ensurePro(feature) {
     if (this.isPro()) return true;
@@ -289,12 +291,23 @@ var CsvCanvasSettingTab = class extends import_obsidian.PluginSettingTab {
           new import_obsidian.Notice("CsvCanvas: paste your license key first.");
           return;
         }
-        const outcome = await verifyLicense(
+        let outcome = await verifyLicense(
           DEFAULT_PRODUCT_ID,
           this.plugin.settings.licenseKey
         );
+        let usedProductId = DEFAULT_PRODUCT_ID;
+        if (!outcome.ok && ALL_ACCESS_PRODUCT_ID) {
+          const alt = await verifyLicense(
+            ALL_ACCESS_PRODUCT_ID,
+            this.plugin.settings.licenseKey
+          );
+          if (alt.ok) {
+            outcome = alt;
+            usedProductId = ALL_ACCESS_PRODUCT_ID;
+          }
+        }
         if (outcome.ok) {
-          this.plugin.settings.verifiedProductId = DEFAULT_PRODUCT_ID;
+          this.plugin.settings.verifiedProductId = usedProductId;
           await this.plugin.saveSettings();
           new import_obsidian.Notice("CsvCanvas Pro is activated. Thank you!");
         } else {
