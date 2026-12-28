@@ -11,8 +11,8 @@ import { csvToJson, csvToMarkdown, parseCsv } from "./csv";
 
 const FREE_ROW_LIMIT = 200;
 const PURCHASE_URL = "https://tabulane.gumroad.com/l/csvcanvas-pro";
-// Filled in at publish time (see LAUNCH_CHECKLIST.md).
-const DEFAULT_PRODUCT_ID = "";
+// Gumroad product ID for CsvCanvas Pro (see LAUNCH_CHECKLIST.md).
+const DEFAULT_PRODUCT_ID = "e762eHJJNhHvFhmgW3uaFw==";
 
 interface CsvCanvasSettings {
   licenseKey: string;

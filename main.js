@@ -123,7 +123,7 @@ function csvToJson(table, maxRows) {
 // src/main.ts
 var FREE_ROW_LIMIT = 200;
 var PURCHASE_URL = "https://tabulane.gumroad.com/l/csvcanvas-pro";
-var DEFAULT_PRODUCT_ID = "";
+var DEFAULT_PRODUCT_ID = "e762eHJJNhHvFhmgW3uaFw==";
 var DEFAULT_SETTINGS = {
   licenseKey: "",
   verifiedProductId: ""
