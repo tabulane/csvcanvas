@@ -16,7 +16,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npm run package-zip
+      - run: zip -j csvcanvas-1.0.0.zip manifest.json main.js README.md
       - uses: actions/upload-artifact@v4
         with:
           name: csvcanvas-zip
