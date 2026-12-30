@@ -13,8 +13,8 @@ const FREE_ROW_LIMIT = 200;
 const PURCHASE_URL = "https://tabulane.gumroad.com/l/csvcanvas-pro";
 // Gumroad product ID for CsvCanvas Pro (see LAUNCH_CHECKLIST.md).
 const DEFAULT_PRODUCT_ID = "e762eHJJNhHvFhmgW3uaFw==";
-// Tabulane All-Access subscription product ID (filled in when created).
-const ALL_ACCESS_PRODUCT_ID = "";
+// Tabulane All-Access subscription product ID.
+const ALL_ACCESS_PRODUCT_ID = "GAvZUdcqLS-XBgHiMd9l8A==";
 
 interface CsvCanvasSettings {
   licenseKey: string;
